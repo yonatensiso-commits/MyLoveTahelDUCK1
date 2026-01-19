@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <title>To Tahel – My love</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --accent: #ff6b9c;
+            --accent-soft: rgba(255, 107, 156, 0.15);
+            --bg1: #060716;
+            --bg2: #1c1027;
+            --card-bg: rgba(15, 8, 27, 0.86);
+            --text-main: #fdfdff;
+            --text-muted: #b9b9d8;
+        }
+
+        body {
+            font-family: "Heebo", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: radial-gradient(circle at top left, #ff9a9e 0, #1f1c2c 40%, #000 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .background-layer {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            width: 480px;
+            height: 480px;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.55;
+            mix-blend-mode: screen;
+            animation: float 18s infinite alternate ease-in-out;
+        }
+
+        .blob:nth-child(1) {
+            background: #ff9a9e;
+            top: -120px;
+            right: -80px;
+        }
+
+        .blob:nth-child(2) {
+            background: #fecfef;
+            bottom: -160px;
+            left: -40px;
+        }
+
+        .blob:nth-child(3) {
+            background: #f6d365;
+            top: 30%;
+            left: 40%;
+        }
+
+        @keyframes float {
+            0%   { transform: translate3d(0,0,0) scale(1); }
+            100% { transform: translate3d(40px,-40px,0) scale(1.08); }
+        }
+
+        .page {
+            backdrop-filter: blur(22px);
+            background: linear-gradient(145deg, rgba(3, 4, 21, 0.92), rgba(30, 12, 41, 0.88));
+            min-height: 100vh;
+        }
+
+        .wrapper {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 28px 18px 40px;
+        }
+
+        header.hero {
+            padding-top: 32px;
+            padding-bottom: 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            position: relative;
+        }
+
+        .tiny-heart {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            transform: rotate(45deg);
+            background: var(--accent);
+            opacity: 0.7;
+            animation: floatHearts 9s linear infinite;
+        }
+
+        .tiny-heart:before,
+        .tiny-heart:after {
+            content: "";
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        .tiny-heart:before {
+            top: -8px;
+            left: 0;
+        }
+
+        .tiny-heart:after {
+            left: -8px;
+            top: 0;
+        }
+
+        .tiny-heart:nth-child(1) { right: 12%; top: 8%; animation-delay: 0s;}
+        .tiny-heart:nth-child(2) { left: 14%; top: 12%; animation-delay: 2s;}
+        .tiny-heart:nth-child(3) { right: 30%; top: 4%; animation-delay: 4s;}
+        .tiny-heart:nth-child(4) { left: 30%; top: 22%; animation-delay: 6s;}
+        .tiny-heart:nth-child(5) { right: 6%; top: 22%; animation-delay: 1s;}
+
+        @keyframes floatHearts {
+            0%   { transform: translateY(0) rotate(45deg); opacity: 0.6;}
+            50%  { transform: translateY(-20px) rotate(45deg); opacity: 1;}
+            100% { transform: translateY(0) rotate(45deg); opacity: 0.4;}
+        }
+
+        .hero-main {
+            max-width: 620px;
+        }
+
+        .hero-kicker {
+            font-size: 0.9rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent-soft);
+        }
+
+        .hero-title {
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-top: 6px;
+            margin-bottom: 10px;
+        }
+
+        .hero-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .typed {
+            border-right: 2px solid rgba(255,255,255,0.8);
+            padding-right: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .stat-box {
+            border-radius: 18px;
+            padding: 10px 14px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,105,180,0.08));
+            border: 1px solid rgba(255,255,255,0.14);
+            min-width: 120px;
+        }
+
+        .stat-number {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #ffe0f0;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .hero-cta {
+            margin-left: auto;
+        }
+
+        .btn-main {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 22px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            background: radial-gradient(circle at 0 0, #fff, #ff6b9c);
+            color: #22061c;
+            font-size: 0.95rem;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+            text-decoration: none;
+            transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+        }
+
+        .btn-main:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 35px rgba(0,0,0,0.6);
+        }
+
+        main {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 22px;
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 20px 16px;
+            box-shadow:
+                0 22px 40px rgba(0,0,0,0.55),
+                0 0 0 1px rgba(255,255,255,0.02);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top right, rgba(255,255,255,0.12), transparent 55%);
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .card-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: #ffe5f4;
+        }
+
+        .card-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .story-text {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #f7f3ff;
+            white-space: pre-line;
+        }
+
+        .pill {
+            display: inline-flex;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.05);
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .timeline {
+            border-left: 2px solid rgba(255, 107, 156, 0.5);
+            padding-left: 12px;
+            margin-top: 4px;
+        }
+
+        .timeline-item {
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -8px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(255, 107, 156, 0.3);
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: #ffc4dd;
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .timeline-text {
+            font-size: 0.9rem;
+            color: #fdf3ff;
+        }
+
+        .list {
+            list-style: none;
+            margin-top: 8px;
+        }
+
+        .list li {
+            margin-bottom: 6px;
+            padding: 8px 9px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            font-size: 0.9rem;
+        }
+
+        .list li span {
+            color: var(--accent);
+            font-weight: 600;
+            margin-right: 4px;
+        }
+
+        .grid-moments {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .moment {
+            border-radius: 16px;
+            padding: 10px;
+            background: radial-gradient(circle at top left, rgba(255,255,255,0.09), rgba(0,0,0,0.7));
+            border: 1px solid rgba(255,255,255,0.11);
+            font-size: 0.9rem;
+            color: #f9f4ff;
+        }
+
+        .moment-label {
+            font-size: 0.78rem;
+            color: #ffb8d6;
+            margin-bottom: 2px;
+        }
+
+        .secret-card {
+            text-align: center;
+        }
+
+        .secret-text {
+            margin-top: 8px;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #fdf6ff;
+            display: none;
+        }
+
+        .btn-ghost {
+            margin-top: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.35);
+            background: rgba(255,255,255,0.03);
+            color: #ffe7f6;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-1px);
+            box-shadow: 0 12px 26px rgba(0,0,0,0.5);
+        }
+
+        .music-area {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: flex-start;
+        }
+
+        .music-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 18px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, #ff6b9c, #ff9a9e);
+            color: #240118;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.55);
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .music-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 16px 34px rgba(0,0,0,0.7);
+        }
+
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        footer span {
+            color: var(--accent);
+        }
+
+        @media (max-width: 640px) {
+            .hero-title {
+                font-size: 2.0rem;
+            }
+            .hero-grid {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .stat-box {
+                width: 100%;
+            }
+            .hero-cta {
+                width: 100%;
+            }
+            .btn-main {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Background music: Sway (put sway.mp3 next to this HTML file) -->
+<audio id="bg-music" src="sway.mp3" loop></audio>
+
+<div class="background-layer">
+    <div class="blob"></div>
+    <div class="blob"></div>
+    <div class="blob"></div>
+</div>
+
+<div class="page">
+    <div class="wrapper">
+
+        <header class="hero">
+            <div class="tiny-heart"></div>
+            <div class="tiny-heart"></div>
+            <div class="tiny-heart"></div>
+            <div class="tiny-heart"></div>
+            <div class="tiny-heart"></div>
+
+            <div class="hero-main">
+                <div class="hero-kicker">BECAUSE YOU'RE ONE OF A KIND</div>
+
+                <h1 class="hero-title">
+                    <span id="typed-line" class="typed"></span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    A small website I built just for you, because you deserve something that’s only yours.
+                </p>
+
+                <div class="hero-grid">
+                    <div class="stat-box">
+                        <div class="stat-number" id="days-counter">92</div>
+                        <div class="stat-label">Days since my heart found you</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">∞</div>
+                        <div class="stat-label">How much I love you (at least)</div>
+                    </div>
+                    <div class="hero-cta">
+                        <a href="#our-story" class="btn-main">Let’s remember how it started</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Our story -->
+            <section id="our-story" class="card">
+                <div class="card-inner">
+                    <div class="pill">Our little story</div>
+                    <h2 class="card-title">How it started, and how it became “us”</h2>
+                    <p class="story-text">
+It started with a simple message and a random joke, and it didn’t stay simple for long.
+Very quickly you became the person I look for on my screen and think about when something
+good (or bad) happens.
+
+Since then, every day with you feels a little brighter, softer and more meaningful.
+Out of everyone in this world, I’m just really glad it ended up being you.
+                    </p>
+
+                    <div class="timeline" style="margin-top: 14px;">
+                        <div class="timeline-item">
+                            <div class="timeline-date">18 October – Day we started talking</div>
+                            <div class="timeline-text">
+                                The first day our paths really crossed. It probably looked like a normal day,
+                                but for me it quietly changed everything.
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">First meeting</div>
+                            <div class="timeline-text">
+                                Our first time seeing each other in real life. I was nervous, then I saw you,
+                                and suddenly everything felt right.
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">A meaningful moment</div>
+                            <div class="timeline-text">
+                                The moment I realised this isn’t just casual anymore, and how much space
+                                you already take in my heart.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Little moments -->
+            <section class="card">
+                <div class="card-inner">
+                    <div class="pill">Saved in my heart</div>
+                    <h2 class="card-title">Little moments I can’t forget</h2>
+                    <p class="card-subtitle">Small moments, big feelings.</p>
+
+                    <div class="grid-moments">
+                        <div class="moment">
+                            <div class="moment-label">Moment 1</div>
+                            When you laughed so hard you couldn’t breathe, and I just watched you thinking how lucky I am.
+                        </div>
+                        <div class="moment">
+                            <div class="moment-label">Moment 2</div>
+                            When you held my hand without saying a word, and I understood everything anyway.
+                        </div>
+                        <div class="moment">
+                            <div class="moment-label">Moment 3</div>
+                            Those late-night talks where time disappeared and I didn’t want the call to end.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why you feel like home to me -->
+            <section class="card">
+                <div class="card-inner">
+                    <div class="pill">My safe place</div>
+                    <h2 class="card-title">Why you feel like home to me</h2>
+
+                    <p class="story-text" style="white-space: normal;">
+With you, everything feels calmer. The world can be loud and messy,
+but the second I’m with you or talking to you, it all softens.
+
+Around you I don’t have to pretend. I can be quiet, tired, silly
+or overthinking – and you still stay. That’s what “home” feels like to me.
+
+As long as I have you, I know I’ll always have somewhere safe to land.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Things I still want to do with you -->
+            <section class="card">
+                <div class="card-inner">
+                    <div class="pill">Future plans</div>
+                    <h2 class="card-title">Things I still want to do with you</h2>
+                    <p class="card-subtitle">
+                        Just a small list of some of the things I want us to do together.
+                    </p>
+
+                    <ul class="list">
+                        <li><span>1.</span>Watch the sunrise with you somewhere quiet, when the world is still half asleep.</li>
+                        <li><span>2.</span>Have a lazy day in bed with movies, food and your head on my shoulder.</li>
+                        <li><span>3.</span>Travel to a place we’ve never been before, with no plan – just us.</li>
+                        <li><span>4.</span>Cook something together, make a mess, and laugh about how it turns out.</li>
+                        <li><span>5.</span>Dance with you to “Sway” in the living room like it’s our own little world.</li>
+                        <li><span>6.</span>Go on a random late-night drive with music and too many thoughts.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 10 things I love about you (shortened) -->
+            <section class="card">
+                <div class="card-inner">
+                    <div class="pill">Little things in you – huge love</div>
+                    <h2 class="card-title">Things I love about you</h2>
+
+                    <ul class="list">
+                        <li><span>1.</span>Your smile, especially when you try to hide it and completely fail.</li>
+                        <li><span>2.</span>The way you really listen and notice tiny details I don’t even realise I’m saying.</li>
+                        <li><span>3.</span>Your eyes, that somehow calm me down even on the craziest days.</li>
+                        <li><span>4.</span>Your hugs – my safest and favourite place.</li>
+                        <li><span>5.</span>Your kindness, and how much you care about people around you.</li>
+                        <li><span>6.</span>The way you can change my whole mood with one message or one look.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- For the heavy days -->
+            <section class="card">
+                <div class="card-inner">
+                    <div class="pill">For the harder days</div>
+                    <h2 class="card-title">If you’re ever sad, read this</h2>
+
+                    <p class="story-text" style="white-space: normal;">
+Some days will feel heavy and wrong, and that’s okay. You don’t always have to be strong,
+brave or smiling.
+
+You’re never a burden. You’re allowed to say “I’m not okay” without explaining why.
+On the days you can’t see your own light, I’ll see it for you.
+
+Whatever happens, you won’t have to go through it alone.
+I’m here, and I’m not going anywhere.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Unsent messages -->
+            <section class="card">
+                <div class="card-inner">
+                    <div class="pill">Things I think but don’t always say</div>
+                    <h2 class="card-title">Messages I didn’t send</h2>
+                    <p class="card-subtitle">
+                        Thoughts about you that stayed in my head instead of our chat.
+                    </p>
+
+                    <ul class="list">
+                        <li><span>•</span>I open our chat just to read old messages and catch myself smiling at my screen.</li>
+                        <li><span>•</span>I type “I miss you” and sometimes delete it, but I really do miss you. A lot.</li>
+                        <li><span>•</span>Little things happen in my day and I instantly think, “I wish I could tell you this right now.”</li>
+                        <li><span>•</span>Seeing your name pop up on my phone can change my whole mood in one second.</li>
+                        <li><span>•</span>I don’t always say it, but there are days where you’re the main reason I get through them.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Little promises -->
+            <section class="card">
+                <div class="card-inner">
+                    <div class="pill">Promises to you</div>
+                    <h2 class="card-title">A few little promises</h2>
+
+                    <ul class="list">
+                        <li><span>1.</span>I promise to be honest with you, even when it’s hard, because you deserve the truth.</li>
+                        <li><span>2.</span>I promise to listen – not just to your words, but to the things you don’t say out loud.</li>
+                        <li><span>3.</span>I promise to be there on good days, but even more on the bad ones.</li>
+                        <li><span>4.</span>I promise to keep choosing you, not just when it’s easy, but also when life is complicated.</li>
+                        <li><span>5.</span>I promise to remind you how special you are, especially on days you forget it.</li>
+                        <li><span>6.</span>Most of all, I promise you’ll never have to face anything completely alone, as long as I’m here.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Lines that remind me of us -->
+            <section class="card">
+                <div class="card-inner">
+                    <div class="pill">Little lines, big feelings</div>
+                    <h2 class="card-title">Lines that remind me of us</h2>
+                    <p class="card-subtitle">
+                        Short lines that feel like you and me.
+                    </p>
+
+                    <ul class="list">
+                        <li><span>•</span>“Out of everyone in this world, I’m just really glad it was you.”</li>
+                        <li><span>•</span>“You feel like a song I never get tired of listening to.”</li>
+                        <li><span>•</span>“Home isn’t a place, it’s a person – and somehow, that person became you.”</li>
+                        <li><span>•</span>“I didn’t plan on you, but now I can’t really imagine ‘me’ without ‘you’.”</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Secret message -->
+            <section class="card secret-card">
+                <div class="card-inner">
+                    <div class="pill">A tiny secret</div>
+                    <h2 class="card-title">There’s something I don’t always say out loud</h2>
+                    <p class="card-subtitle">Tap the button and you’ll see.</p>
+
+                    <button class="btn-ghost" id="secret-btn">Reveal the secret</button>
+
+                    <p class="secret-text" id="secret-text">
+If I had to choose again, in any world or any reality,  
+I’d still choose the one where I have you.
+
+My heart already chose,
+and it chose you.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Our song / playlist -->
+            <section class="card">
+                <div class="card-inner">
+                    <div class="pill">Our tiny soundtrack</div>
+                    <h2 class="card-title">The song that reminds me of you</h2>
+                    <div class="music-area">
+                        <p class="story-text" style="white-space: normal;">
+There’s this one song that, every time it plays, you instantly pop into my mind.
+So I left “Sway” here for you, so it can play quietly in the background while you read.
+
+If it’s playing and you want some quiet, you can pause it.
+If it’s quiet and you miss it – just press play again.
+                        </p>
+
+                        <button class="music-button" id="music-toggle">
+                            Play “Sway”
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            Written, designed and built just for you,  
+            by someone who falls for you <span>a little more every day.</span>
+        </footer>
+    </div>
+</div>
+
+<script>
+    // Her name for the typing effect
+    const herName = "Tahel";
+
+    // Typing effect
+    const typedElement = document.getElementById("typed-line");
+    const textToType = `${herName}, my love`;
+    let typedIndex = 0;
+
+    function typeStep() {
+        if (typedIndex <= textToType.length) {
+            typedElement.textContent = textToType.slice(0, typedIndex);
+            typedIndex++;
+            setTimeout(typeStep, 90);
+        } else {
+            typedElement.style.borderRight = "none";
+        }
+    }
+
+    // Background music (Sway) toggle
+    const bgMusic = document.getElementById("bg-music");
+    const musicToggle = document.getElementById("music-toggle");
+    let musicPlaying = false;
+
+    bgMusic.volume = 0.6;
+
+    async function toggleMusic() {
+        try {
+            if (!musicPlaying) {
+                await bgMusic.play();
+                musicPlaying = true;
+                musicToggle.textContent = 'Pause “Sway”';
+            } else {
+                bgMusic.pause();
+                musicPlaying = false;
+                musicToggle.textContent = 'Play “Sway”';
+            }
+        } catch (err) {
+            console.log("Autoplay blocked or error:", err);
+        }
+    }
+
+    musicToggle.addEventListener("click", toggleMusic);
+
+    // Secret button
+    const secretBtn = document.getElementById("secret-btn");
+    const secretText = document.getElementById("secret-text");
+    let secretOpen = false;
+
+    secretBtn.addEventListener("click", () => {
+        secretOpen = !secretOpen;
+        if (secretOpen) {
+            secretText.style.display = "block";
+            secretBtn.textContent = "Hide it again";
+        } else {
+            secretText.style.display = "none";
+            secretBtn.textContent = "Reveal the secret";
+        }
+    });
+
+    // Init
+    document.addEventListener("DOMContentLoaded", () => {
+        typeStep();
+
+        // Try to start music automatically (may be blocked)
+        bgMusic.play()
+            .then(() => {
+                musicPlaying = true;
+                musicToggle.textContent = 'Pause “Sway”';
+            })
+            .catch(() => {
+                musicPlaying = false;
+                musicToggle.textContent = 'Play “Sway”';
+            });
+    });
+</script>
+
+</body>
+</html>
